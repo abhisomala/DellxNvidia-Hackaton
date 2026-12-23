@@ -2,6 +2,8 @@
 
 **Accessibility auditing, proposed remediation and independent verification**
 
+*Dell × NVIDIA hackathon finalist*
+
 A hackathon prototype for finding web accessibility issues, generating candidate fixes and collecting evidence of whether the fixes pass verification. The project connects automated scanning, a local vision/model workflow, patch validation and an audit dashboard.
 
 [Demo runbook](DEMO.md) · [Pipeline](pipeline/) · [Dashboard](dashboard/) · [Audit reporting](audit-report/)
