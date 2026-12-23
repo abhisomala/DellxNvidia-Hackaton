@@ -1,5 +1,42 @@
 # GuardRail
 
+**Accessibility auditing, proposed remediation and independent verification**
+
+*Dell × NVIDIA hackathon finalist*
+
+A hackathon prototype for finding web accessibility issues, generating candidate fixes and collecting evidence of whether the fixes pass verification. The project connects automated scanning, a local vision/model workflow, patch validation and an audit dashboard.
+
+[Demo runbook](DEMO.md) · [Pipeline](pipeline/) · [Dashboard](dashboard/) · [Audit reporting](audit-report/)
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Scan] --> B[Record baseline]
+  B --> C[Vision audit]
+  C --> D[Propose patch]
+  D --> E[Verify]
+  E --> F[Record results]
+  F --> G[Audit report]
+```
+
+The demo pipeline records scan and patch IDs, baseline and verification artifacts, and a gate verdict. The monitored dashboard reads the same underlying scan records.
+
+## Engineering components
+
+| Component | Path |
+| --- | --- |
+| Browser accessibility scanning | [scripts/](scripts/) |
+| Pipeline, model proposals and gates | [pipeline/](pipeline/) |
+| Local vision model configuration | [vision/](vision/) |
+| MongoDB persistence | [db/](db/) |
+| Remediation and integrity checks | [remediation/](remediation/), [integrity-check/](integrity-check/) |
+| Dashboard and report generation | [dashboard/](dashboard/), [audit-report/](audit-report/) |
+
+## Run locally
+
+The [demo runbook](DEMO.md) documents the original hackathon environment, dependencies, model setup, database health checks, pipeline and recovery steps. Its machine-specific paths may need adaptation.
+
 ## Local dashboard
 
 Install the scanner's MongoDB dependency once:
@@ -26,3 +63,8 @@ and records `trigger_source: "automatic"` on its `audit_log` scan events.
 Override the interval or target with `GUARDRAIL_WATCH_INTERVAL_SECONDS` and
 `GUARDRAIL_WATCH_TARGET`. The dashboard's **Scan Now** control invokes the
 same pipeline with `trigger_source: "manual"`; it does not replace monitoring.
+
+
+## Scope
+
+This is a prototype, not a guarantee of accessibility compliance. Automated checks complement, rather than replace, assistive-technology testing and human evaluation. Review proposed patches before applying them to a real application. The demo documentation distinguishes verified stages from prototype behavior and describes the required environment.
