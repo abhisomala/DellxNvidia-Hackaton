@@ -2,7 +2,7 @@
 
 **Accessibility auditing, proposed remediation and independent verification**
 
-*Dell × NVIDIA hackathon finalist*
+**Dell × NVIDIA Hackathon · September 2026 · Finalist**
 
 A hackathon prototype for finding web accessibility issues, generating candidate fixes and collecting evidence of whether the fixes pass verification. The project connects automated scanning, a local vision/model workflow, patch validation and an audit dashboard.
 
@@ -21,6 +21,19 @@ flowchart LR
 ```
 
 The demo pipeline records scan and patch IDs, baseline and verification artifacts, and a gate verdict. The monitored dashboard reads the same underlying scan records.
+
+### Verification gates
+
+| Gate | Evidence |
+| --- | --- |
+| Patch scope | Bounded diff size |
+| Syntax | Static page syntax validation; build gate marked not applicable |
+| Accessibility | axe-core and keyboard rescan |
+| Functionality | Independent interaction checks |
+| Review | Local model reviewer verdict |
+| Visual | Before/after capture and regression checks |
+
+Unavailable checks are not counted as passing. See the [demo runbook](DEMO.md) for the exact gate policy.
 
 ## Engineering components
 
